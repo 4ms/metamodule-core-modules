@@ -51,15 +51,15 @@ public:
 		mod.tapButtons[2] = getState<Ping3Button>() == MomentaryButton::State_t::PRESSED;
 		mod.tapButtons[3] = getState<Ping4Button>() == MomentaryButton::State_t::PRESSED;
 
-		mod.pingInputs[0] = getInput<Ping1JackIn>().value_or(0);
-		mod.pingInputs[1] = getInput<Ping2JackIn>().value_or(0);
-		mod.pingInputs[2] = getInput<Ping3JackIn>().value_or(0);
-		mod.pingInputs[3] = getInput<Ping4JackIn>().value_or(0);
+		mod.pingInputs[0] = pingGates[0](getInput<Ping1JackIn>().value_or(0));
+		mod.pingInputs[1] = pingGates[1](getInput<Ping2JackIn>().value_or(0));
+		mod.pingInputs[2] = pingGates[2](getInput<Ping3JackIn>().value_or(0));
+		mod.pingInputs[3] = pingGates[3](getInput<Ping4JackIn>().value_or(0));
 
-		mod.resetInputs[0] = getInput<Reset1In>().value_or(0);
-		mod.resetInputs[1] = getInput<Reset2In>().value_or(0);
-		mod.resetInputs[2] = getInput<Reset3In>().value_or(0);
-		mod.resetInputs[3] = getInput<Reset4In>().value_or(0);
+		mod.resetInputs[0] = resetGates[0](getInput<Reset1In>().value_or(0));
+		mod.resetInputs[1] = resetGates[1](getInput<Reset2In>().value_or(0));
+		mod.resetInputs[2] = resetGates[2](getInput<Reset3In>().value_or(0));
+		mod.resetInputs[3] = resetGates[3](getInput<Reset4In>().value_or(0));
 
 		if (onEdgeDetectors[0](channelOn[0]) and getState<FireOnUnmuteCh1AltParam>() == 1)
 			mod.resetInputs[0] = true;
@@ -128,12 +128,30 @@ private:
 	static constexpr float SystickFrequencyInHz = 10e3f;
 	static constexpr float OutputFullScaleInV = 10.0f;
 	static constexpr float CVInputFullScaleInV = 10.0f;
+	static constexpr float GateHighThresholdInV = 0.5f;
+	static constexpr float GateLowThresholdInV = 0.25f;
+
+	// Gate input with hysteresis, so bipolar or slow-moving signals produce clean edges
+	struct GateInput {
+		bool operator()(float volts) {
+			if (volts > GateHighThresholdInV)
+				state = true;
+			else if (volts < GateLowThresholdInV)
+				state = false;
+			return state;
+		}
+
+	private:
+		bool state = false;
+	};
 
 	float ticksPerSample;
 	float tickCounter;
 
 	std::array<bool, 4> channelOn;
 	std::array<EdgeDetector, 4> onEdgeDetectors;
+	std::array<GateInput, 4> pingGates;
+	std::array<GateInput, 4> resetGates;
 
 	QPLFO::Module mod;
 };
