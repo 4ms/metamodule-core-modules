@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   width="25.84379mm"
-   height="2.0453067mm"
-   viewBox="0 0 73.256685 5.7978517"
+   width="100mm"
+   height="128.5mm"
+   viewBox="0 0 283.45952 364.26026"
    version="1.1"
    id="svg410"
    sodipodi:docname="PEG_info.svg"
-   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25)"
    inkscape:export-filename="../../../../firmware/assets/4ms/fp/PEG.png"
    inkscape:export-xdpi="47.41"
    inkscape:export-ydpi="47.41"
@@ -26,25 +26,25 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.9299604"
-     inkscape:cx="196.63616"
-     inkscape:cy="-282.13014"
-     inkscape:window-width="1600"
-     inkscape:window-height="900"
-     inkscape:window-x="1960"
-     inkscape:window-y="36"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="components"
+     inkscape:zoom="1.4825696"
+     inkscape:cx="212.46895"
+     inkscape:cy="265.41756"
+     inkscape:window-width="1680"
+     inkscape:window-height="1056"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="faceplate"
      showgrid="false" />
   <g
      id="faceplate"
-     transform="translate(-16.802038,-357.68243)">
+     transform="translate(-0.12575382,-0.12)">
     <rect
        x="0.12"
        y="0.12"
        width="288"
        height="364.25"
-       style="fill:#ededed;stroke:#9d9d9e;stroke-width:0.25px;stroke-miterlimit:10"
+       style="display:inline;fill:#ededed;stroke:#9d9d9e;stroke-width:0.25px;stroke-miterlimit:10"
        id="rect1" />
     <circle
        id="circle1"
@@ -52,7 +52,7 @@
        cx="47.900002"
        cy="213.99001"
        r="7"
-       style="fill:none;stroke:#000000;stroke-opacity:1;stroke-width:1.1338841;stroke-dasharray:none;fill-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
     <g
        id="g2">
       <path
@@ -892,14 +892,14 @@
          id="path145" />
     </g>
     <polygon
-       points="52.17,52.96 50.9,52.96 50.9,57.46 38.81,57.46 38.81,52.96 37.79,52.96 37.79,57.46 36.79,57.46 36.79,51.96 39.81,51.96 39.81,56.46 49.9,56.46 49.9,51.96 53.17,51.96 53.17,56.46 55.24,56.46 55.24,57.46 52.17,57.46 "
+       points="53.17,51.96 53.17,56.46 55.24,56.46 55.24,57.46 52.17,57.46 52.17,52.96 50.9,52.96 50.9,57.46 38.81,57.46 38.81,52.96 37.79,52.96 37.79,57.46 36.79,57.46 36.79,51.96 39.81,51.96 39.81,56.46 49.9,56.46 49.9,51.96 "
        id="polygon145" />
     <polygon
-       points="112.63,175.99 111.63,175.99 111.63,169.74 122.04,175.56 121.55,176.43 112.63,171.45 "
+       points="111.63,175.99 111.63,169.74 122.04,175.56 121.55,176.43 112.63,171.45 112.63,175.99 "
        style="fill:#231f20"
        id="polygon146" />
     <polygon
-       points="80.21,169.74 80.21,175.99 79.21,175.99 79.21,171.45 70.29,176.43 69.8,175.56 "
+       points="80.21,175.99 79.21,175.99 79.21,171.45 70.29,176.43 69.8,175.56 80.21,169.74 "
        style="fill:#231f20"
        id="polygon147" />
     <polyline
@@ -985,7 +985,7 @@
        style="fill:none;stroke:#231f20"
        id="polyline155" />
     <polygon
-       points="177.09,169.74 177.09,175.99 176.09,175.99 176.09,171.45 167.17,176.43 166.68,175.56 "
+       points="177.09,175.99 176.09,175.99 176.09,171.45 167.17,176.43 166.68,175.56 177.09,169.74 "
        style="fill:#231f20"
        id="polygon155" />
     <polyline
@@ -1305,7 +1305,7 @@
          id="path247" />
     </g>
     <polygon
-       points="248.97,52.96 247.7,52.96 247.7,57.46 235.6,57.46 235.6,52.96 234.59,52.96 234.59,57.46 233.59,57.46 233.59,51.96 236.6,51.96 236.6,56.46 246.7,56.46 246.7,51.96 249.97,51.96 249.97,56.46 252.04,56.46 252.04,57.46 248.97,57.46 "
+       points="249.97,51.96 249.97,56.46 252.04,56.46 252.04,57.46 248.97,57.46 248.97,52.96 247.7,52.96 247.7,57.46 235.6,57.46 235.6,52.96 234.59,52.96 234.59,57.46 233.59,57.46 233.59,51.96 236.6,51.96 236.6,56.46 246.7,56.46 246.7,51.96 "
        id="polygon247" />
     <g
        id="g251">
@@ -1956,7 +1956,7 @@
        style="stroke:#000000;stroke-width:1.15px"
        id="line378" />
     <polygon
-       points="128.71,55.91 133,52.11 127.56,50.3 "
+       points="133,52.11 127.56,50.3 128.71,55.91 "
        id="polygon378" />
     <line
        x1="134.86"
@@ -1973,7 +1973,7 @@
        style="stroke:#000000;stroke-width:1.15px"
        id="line380" />
     <polygon
-       points="159.77,55.91 155.48,52.11 160.92,50.3 "
+       points="155.48,52.11 160.92,50.3 159.77,55.91 "
        id="polygon380" />
     <line
        x1="153.60001"
@@ -2064,40 +2064,40 @@
        cx="73.010002"
        cy="258.35999"
        r="7"
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.1338841;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
     <circle
        id="circle3"
        data-name="EnvRedLight#WhiteLight"
        cx="111.11"
        cy="258.35999"
        r="7"
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.1338841;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
     <circle
        id="circle4"
        data-name="EnvRedLight#WhiteLight"
        cx="177.5"
        cy="258.35999"
        r="7"
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.1338841;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
     <circle
        id="circle5"
        data-name="EnvRedLight#WhiteLight"
        cx="215.46001"
        cy="258.35999"
        r="7"
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.1338841;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
     <circle
        id="circle6"
        data-name="EnvRedLight#WhiteLight"
        cx="239.75999"
        cy="213.99001"
        r="7"
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.1338841;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.13388;stroke-dasharray:none;stroke-opacity:1" />
   </g>
   <g
      id="components"
-     transform="translate(-16.802038,-357.68243)"
-     style="display:inline">
+     transform="translate(-0.12575382,-0.12)"
+     style="display:none">
     <circle
        id="Half_R-Blue"
        data-name="HalfRiseBlue#BlueLight"
