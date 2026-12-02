@@ -22,7 +22,7 @@ struct DumpModuleInfo {
 			printf("xy=%f,%f ", base.x_mm, base.y_mm);
 			printf("\"%.*s\" ", (int)base.short_name.size(), base.short_name.data());
 			printf("p:%zu i:%zu o:%zu l:%zu ", count.num_params, count.num_inputs, count.num_outputs, count.num_lights);
-			printf("p:%zu i:%zu o:%zu l:%zu ", index.param_idx, index.input_idx, index.output_idx, index.light_idx);
+			printf("p:%u i:%u o:%u l:%u ", index.param_idx, index.input_idx, index.output_idx, index.light_idx);
 			printf("\n");
 			i++;
 		}
