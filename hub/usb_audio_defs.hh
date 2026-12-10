@@ -11,18 +11,33 @@
 // that comes after the Audio Expander's, so it can be mapped in a patch
 // without depending on whether an Audio Expander is connected.
 //
-//  USB In 1-4:  audio the computer plays to the MetaModule. In a patch these are
-//               inputs, like In 1-6: panel input ids 14..17
-//  USB Out 1-4: audio the MetaModule sends to the computer (the computer records
+//  USB In 1-N:  audio the computer plays to the MetaModule. In a patch these are
+//               inputs, like In 1-6: panel input ids 14..(13+N)
+//  USB Out 1-M: audio the MetaModule sends to the computer (the computer records
 //               it). In a patch these are outputs, like Out 1-8: panel output
-//               ids 16..19
+//               ids 16..(15+M)
+//
+// N x M is 4x4 by default. The firmware can be built with 8x8 or 12x16
+// (USB_AUDIO_CHANS in firmware/CMakeLists.txt defines USB_AUDIO_PLAYBACK_CHANS
+// and USB_AUDIO_CAPTURE_CHANS). A bigger layout only adds ids after the
+// existing ones, so a 4x4 patch means the same thing in every layout.
 //
 // The numbers here are stored in patch files: don't change them.
 namespace MetaModule::UsbAudio
 {
 
+static constexpr uint32_t MaxInJacks = 12;
+static constexpr uint32_t MaxOutJacks = 16;
+
+#if defined(USB_AUDIO_PLAYBACK_CHANS) && defined(USB_AUDIO_CAPTURE_CHANS)
+static constexpr uint32_t NumInJacks = USB_AUDIO_PLAYBACK_CHANS;
+static constexpr uint32_t NumOutJacks = USB_AUDIO_CAPTURE_CHANS;
+#else
 static constexpr uint32_t NumInJacks = 4;
 static constexpr uint32_t NumOutJacks = 4;
+#endif
+static_assert(NumInJacks >= 1 && NumInJacks <= MaxInJacks);
+static_assert(NumOutJacks >= 1 && NumOutJacks <= MaxOutJacks);
 static constexpr uint32_t NumJacks = NumInJacks + NumOutJacks;
 
 // Full-scale USB audio (+/-1.0) is +/-10V on the patch side, as in VCV Rack's Audio module
@@ -32,13 +47,33 @@ static constexpr float VoltsAtFullScale = 10.f;
 static constexpr uint32_t FirstPanelInJack = PanelDef::NumUserFacingInJacks + AudioExpander::NumInJacks;	 // 14
 static constexpr uint32_t FirstPanelOutJack = PanelDef::NumUserFacingOutJacks + AudioExpander::NumOutJacks; // 16
 
-static constexpr std::array<std::string_view, NumInJacks> InJackNames{"USBIn1", "USBIn2", "USBIn3", "USBIn4"};
-static constexpr std::array<std::string_view, NumInJacks> InJackAbbrevs{"U1", "U2", "U3", "U4"};
+namespace Detail
+{
+static constexpr std::array<std::string_view, MaxOutJacks> InNames{
+	"USBIn1", "USBIn2", "USBIn3", "USBIn4", "USBIn5", "USBIn6", "USBIn7", "USBIn8",
+	"USBIn9", "USBIn10", "USBIn11", "USBIn12", "USBIn13", "USBIn14", "USBIn15", "USBIn16"};
+static constexpr std::array<std::string_view, MaxOutJacks> OutNames{
+	"USBOut1", "USBOut2", "USBOut3", "USBOut4", "USBOut5", "USBOut6", "USBOut7", "USBOut8",
+	"USBOut9", "USBOut10", "USBOut11", "USBOut12", "USBOut13", "USBOut14", "USBOut15", "USBOut16"};
+static constexpr std::array<std::string_view, MaxOutJacks> Abbrevs{
+	"U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15", "U16"};
 
-static constexpr std::array<std::string_view, NumOutJacks> OutJackNames{"USBOut1", "USBOut2", "USBOut3", "USBOut4"};
-static constexpr std::array<std::string_view, NumOutJacks> OutJackAbbrevs{"U1", "U2", "U3", "U4"};
+template<size_t N>
+static constexpr std::array<std::string_view, N> first(std::array<std::string_view, MaxOutJacks> const &all) {
+	std::array<std::string_view, N> a{};
+	for (size_t i = 0; i < N; i++)
+		a[i] = all[i];
+	return a;
+}
+} // namespace Detail
 
-// USB jack index (0..3) <=> panel jack id
+static constexpr auto InJackNames = Detail::first<NumInJacks>(Detail::InNames);
+static constexpr auto InJackAbbrevs = Detail::first<NumInJacks>(Detail::Abbrevs);
+
+static constexpr auto OutJackNames = Detail::first<NumOutJacks>(Detail::OutNames);
+static constexpr auto OutJackAbbrevs = Detail::first<NumOutJacks>(Detail::Abbrevs);
+
+// USB jack index (0..N-1) <=> panel jack id
 
 static constexpr uint32_t usb_to_panel_input(uint32_t usb_injack_idx) {
 	return usb_injack_idx + FirstPanelInJack;
