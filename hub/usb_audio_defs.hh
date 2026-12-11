@@ -17,7 +17,7 @@
 //               it). In a patch these are outputs, like Out 1-8: panel output
 //               ids 16..(15+M)
 //
-// N x M is 4x4 by default. The firmware can be built with 8x8 or 12x16
+// N x M is 4x4 by default. The firmware can be built with 8x8, 12x16 or 16x16
 // (USB_AUDIO_CHANS in firmware/CMakeLists.txt defines USB_AUDIO_PLAYBACK_CHANS
 // and USB_AUDIO_CAPTURE_CHANS). A bigger layout only adds ids after the
 // existing ones, so a 4x4 patch means the same thing in every layout.
@@ -26,7 +26,7 @@
 namespace MetaModule::UsbAudio
 {
 
-static constexpr uint32_t MaxInJacks = 12;
+static constexpr uint32_t MaxInJacks = 16;
 static constexpr uint32_t MaxOutJacks = 16;
 
 #if defined(USB_AUDIO_PLAYBACK_CHANS) && defined(USB_AUDIO_CAPTURE_CHANS)
@@ -49,7 +49,7 @@ static constexpr uint32_t FirstPanelOutJack = PanelDef::NumUserFacingOutJacks + 
 
 namespace Detail
 {
-static constexpr std::array<std::string_view, MaxOutJacks> InNames{
+static constexpr std::array<std::string_view, MaxInJacks> InNames{
 	"USBIn1", "USBIn2", "USBIn3", "USBIn4", "USBIn5", "USBIn6", "USBIn7", "USBIn8",
 	"USBIn9", "USBIn10", "USBIn11", "USBIn12", "USBIn13", "USBIn14", "USBIn15", "USBIn16"};
 static constexpr std::array<std::string_view, MaxOutJacks> OutNames{
